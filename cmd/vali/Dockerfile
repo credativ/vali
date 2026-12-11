@@ -1,4 +1,4 @@
-FROM golang:1.27.4 as build
+FROM golang:1.27.5 as build
 # TOUCH_PROTOS signifies if we should touch the compiled proto files and thus not regenerate them.
 # This is helpful when file system timestamps can't be trusted with make
 ARG TOUCH_PROTOS
@@ -6,7 +6,7 @@ COPY . /src/vali
 WORKDIR /src/vali
 RUN make clean && (if [ "${TOUCH_PROTOS}" ]; then make touch-protos; fi) && make BUILD_IN_CONTAINER=false vali
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 RUN apk add --no-cache ca-certificates libcap
 

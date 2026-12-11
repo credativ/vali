@@ -1,3 +1,8 @@
+## 2.2.40 (2026-12-11)
+
+* Upgrade Alpine to 3.25.0
+* Upgrade Go to 1.27.5
+
 ## 2.2.39 (2026-11-13)
 
 * Upgrade Alpine to 3.24.4
